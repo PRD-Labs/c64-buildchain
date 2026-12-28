@@ -1,0 +1,79 @@
+; who needs whom
+ .ifdef urelend
+urelpos .set 1
+ .endif
+ .ifdef urelpos
+udcmd .set 1
+ .endif
+ .ifdef udopenst
+uthisdrive .set 1
+udopenx .set 1
+udstatus .set 1
+udclose .set 1
+ .endif
+ .ifdef udrwrite
+urelpos .set 1
+udwrite .set 1
+udstatus .set 1
+urelend .set 1
+ .endif
+ .ifdef udrread
+urelpos .set 1
+urelend .set 1
+udread .set 1
+ .endif
+ .ifdef udopenrel
+udjoin .set 1
+udopenst .set 1
+ .endif
+ .ifdef udreaddir
+udread .set 1
+udgetto .set 1
+ .endif
+ .ifdef udopendir
+udjoin .set 1
+udopenst .set 1
+udread .set 1
+ .endif
+ .ifdef udgets
+udgetto .set 1
+ .endif
+ .ifdef urelend
+urelpos .set 1
+ .endif
+ .ifdef urelpos
+udcmd .set 1
+ .endif
+ .ifdef udopenst
+uthisdrive .set 1
+udopenx .set 1
+udstatus .set 1
+udclose .set 1
+ .endif
+ .ifdef udrwrite
+urelpos .set 1
+udwrite .set 1
+udstatus .set 1
+urelend .set 1
+ .endif
+ .ifdef udrread
+urelpos .set 1
+urelend .set 1
+udread .set 1
+ .endif
+ .ifdef udopenrel
+udjoin .set 1
+udopenst .set 1
+ .endif
+ .ifdef udreaddir
+udread .set 1
+udgetto .set 1
+ .endif
+ .ifdef udopendir
+udjoin .set 1
+udopenst .set 1
+udread .set 1
+ .endif
+ .ifdef udgets
+udgetto .set 1
+ .endif

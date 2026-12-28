@@ -1,0 +1,403 @@
+CC - C COMPILER FOR THE C64
+
+MAKING A PROGRAM
+    LOAD"CC",8
+    RUN
+    source: hello.c
+    program: hello          RETURN alone takes the name of the source
+  cc writes hello.o, loads link, and link writes hello. Then
+    LOAD"HELLO",8
+    RUN
+  An older program with that name is replaced, but only if there are no
+  errors. hello.o can go afterwards. If a function is nowhere, link says
+  "not found: zname": names of C have a z in front there.
+  On the disk have to be: cc, link, the headers you include, the object
+  file of each library (libscr.o for screen.h), crt.o, kernal.o, and
+  math8.o math16.o math32.o math64.o wide.o as far as they are used.
+  c64.o has all the names of c64.i, for your own #asm. Programs with
+  #allram use the .r files, where there are any, in place of the .o.
+  link can be started by itself too: it asks for the two names.
+
+TYPES
+  u8 s8 u16 s16 u32 s32 u64 s64      void, struct, pointers, arrays
+  char = u8    int = s16    unsigned = u16
+
+MIXING TYPES
+  A value goes to another type by itself only if every value fits:
+  u8 to s16 is fine, u16 to s16 needs a cast. This goes for =, for
+  arguments, for return, and for both sides of an operator.
+  A plain number takes the type of the other side if it fits there.
+  Numbers may have up to 64 bits: 1000  0x3e8  01750 (octal).
+  These may go to a smaller type without a cast, as they always fit:
+  w & 15    w % 10    w >> 8
+
+OPERATORS
+  a + b  a - b    same type. More than fits: see CARRY.
+  a * b           the next type up, always exact: u8 * u8 is u16,
+                  u16 * u16 is u32, u32 * u32 is u64. u64 stays u64.
+  (u16) (w * 40)  low half only. The big product is never made.
+                  The product must be all there is in the brackets.
+  a / b  a % b  & | ^ ~ << >>        same type
+  x *= y          the type of x
+  -a              signed types only
+  16 bits = 8 bits + 8 bits is an error, as the top bit would be
+  gone. Say which you want:
+  w = (u16) a + b;        9 bits
+  w = (u8) (a + b);       8 bits
+
+SIZEOF
+  sizeof(u32)  sizeof(struct p)     a type, always in brackets
+  sizeof map   sizeof(p->x)         or any value, with or without them
+  The value is not worked out: sizeof(i++) leaves i alone.
+  An array gives all of it, but one that came as an argument is a
+  pointer there: 2.
+
+CARRY AND OVERFLOW
+  a = a + b;
+  if (carry) ...          unsigned: the answer did not fit
+  if (overflow) ...       the same for signed
+  After + - += -=, after *= and after u64 * u64. For a - b, carry means
+  below 0. Read it at once, and only once: anything in between is an
+  error. To keep it: c = carry;  ++ and -- do not set it.
+
+VARIABLES
+  static u8 t[] = {1, 2};  inside a function is set once. Arrays that
+  are not static can not have starting values there.
+  Structs can have them everywhere outside, or if static.
+
+CONST
+  const u8 t[] = {1, 2};       nothing can be written to t
+  const u8 *p;                 not to what p points to. p itself can change
+  u8 *const p = ...;           not to p. what it points to can change
+  A const struct makes all its members const.
+  q = p; is an error if q is u8 * and p is const u8 *: const would be
+  lost. With a cast it goes: q = (u8 *) p. Arguments of functions are the
+  exception, there it goes without one, as the headers here say nothing
+  about const. Starting values of global pointers are not checked either.
+
+CHARACTERS
+  \n and \r are 13, \t is 9, \\ \' \" are themselves. \x41 is a number
+  with up to 2 hex digits, \101 one with up to 3 octal ones, \0 is 0.
+  Numbers go into the program as they are.
+
+ARGUMENTS OF MAIN
+    int main(int argc, char **argv)
+  They are what comes after RUN:REM
+    RUN:REM one "number two"      argc = 3, argv[1] is one
+  Up to 9, and 107 characters. argv[0] is the name of the file that was
+  loaded last: the program, unless it has used the disk and is run again.
+  Without the two arguments main costs nothing extra. mainargs.o has it.
+
+CONDITIONS
+  #if #ifdef #ifndef #elif #else #endif. After #if and #elif: numbers,
+  names from #define, defined(X), and all operators for constants, && || !
+  too. A name nobody knows is 0.
+
+LIBRARIES (only what a program uses goes into it)
+  You include these. The header names all that is in them:
+  screen.h    screen and keyboard. putbig(u64), putsbig(s64) print any size
+  disk.h      files, lines, directory, relative files, drive commands
+  reu.h       memory, REU, overlays
+  shunt.h     variables and whole environments, out to the REU and back
+  tape.h      programs on tape, in the format of the kernal
+  turbo.h     the same in the format of turbo tape 64, 9 times as fast
+  tapeboot.h  turbo tapes that start by themselves on any c64
+              tapeio.h is what they have in common. they include it
+  cartio.h    the registers of any cartridge, at $DE00 and $DF00
+  printer.h   mps 801, 802, 803 and the like: text, dots, the screen
+  plotter.h   the 1520: lines, circles, colors, text
+  hpgl.h      hp-gl for the 1520, from a file or live
+  sprite.h    sprites: shapes, places, colors, who touched whom
+  charset.h   characters of your own, tiles, scrolling
+  bitmap.h    lines, circles, painting, text, koala pictures
+              vic.h is what these three have in common. they include it
+  sound.h     notes, effects, and music that plays by itself
+  irq.h       functions and colors at any line of the screen
+  keys.h      all keys at once, up and down
+  timer.h     waiting, the time, a stopwatch, random numbers
+  strings.h   strings, characters, numbers to and from text
+  joy.h       joysticks
+  paddle.h    paddles
+  koala.h     the koala pad
+  mouse.h     the 1351 mouse
+  pen.h       light pens
+  ports.h     the bare controller ports. the five above include it
+  userport.h  a modem at the user port, 300 to 2400 baud
+  userraw.h   the bare user port: lines, blocks, shifting, counting
+  swiftlink.h a swiftlink cartridge, 300 to 38400 baud
+              these two have the same functions: they are in serial.h
+  modem.h     dialing, answering, hanging up. it goes with either one
+  math8.h math16.h math32.h math64.h
+              min max smin smax abs sgn sqrt gcd pow divmod muldiv, each
+              with the size at the end of the name: sqrt32(n)
+  cc adds these by itself. The operators need no header:
+  crt.o                                start, calls, addresses
+  math8.o math16.o math32.o math64.o   + - * / and so on
+  wide.o                               moving 32 and 64 bit values
+
+A LIBRARY OF YOUR OWN, IN C
+  Its source starts with this line:
+    #library "libfoo.o"
+  Compile it with cc (RETURN at "program:"). You get libfoo.o, and libfoo.r
+  if it is different with #allram. Programs then include foo.h, which has
+  the prototypes, and this line:
+    #lib "libfoo.o"
+  Only what a program uses goes into it: functions, variables and all.
+  A program in several files works the same way: all but one are libraries.
+  The libraries here have two lines, with .n and .s, and a letter or two
+  after #library. That is for small c. cc takes .s for .o, and leaves .n out.
+
+DRIVES
+  dopendir and dreaddir read any directory, those of a 1581 with
+  partitions and of CMD drives with subdirectories too, but not the CMD
+  kind with dates (=t).
+  Relative files: write the last record first if you know how many there
+  will be. The file gets its full size at once then.
+  Every access goes to the record before and after, reads the status and
+  waits relwait/60 s, as the 1571 can ruin a file otherwise. relwait = 0
+  is for drives without that error.
+  drvtest tests a drive. It needs 130 free blocks and leaves nothing.
+
+CONTROLLER PORTS
+  A paddle or koala reading takes 1/700 s or more, with interrupts off.
+  Joystick 1 and the keyboard share lines: joystick 1 types, and a key
+  held down together with joystick 2 can look like joystick 1. No program
+  can tell them apart. Port 2 is the better one.
+  A mouse has to be read often: more than 31 steps between two calls
+  look like a move the other way.
+  A light pen needs a tube and a bright screen under it.
+  porttest shows all of it live.
+
+MODEMS
+    #include "userport.h"       or "swiftlink.h"
+    #include "modem.h"
+    if (seropen(1200)) ...      1 = no such speed, 2 = no swiftlink
+    if (mdinit() == MDOK && mddial("5551234", 60) == MDCONNECT) ...
+  Then serget, serread, serput and so on, and at the end mdhangup and
+  serclose. term.c is a small terminal with all of it, termsl.c the same
+  one for the swiftlink.
+  Always call serclose before the program ends. The interrupt would go
+  on into memory that has something else in it.
+  Disk: serpause(1) before, serpause(0) after. Both need the bus or the
+  computer's time for themselves. Moving large blocks with the REU stops
+  the computer too: do it between serpause(1) and serpause(0).
+  serpause asks the other side to wait with the RTS line. A modem that
+  does not look at it goes on sending, and that is lost.
+  The swiftlink library also uses RTS by itself if you read too slowly.
+  The user port one can not: it keeps 255 characters.
+  At 2400 baud with both sides sending, the user port takes most of the
+  computer's time. Read with serread then, and leave sprites off.
+  User port: RESTORE does nothing between seropen and serclose. It has
+  both timers of CIA 2 and the zero page at $A7-$AB, $B4-$B6, $F7-$FA.
+  Swiftlink: it is looked for at $DE00. For another place set serbase
+  before seropen. $DF00 is where the REU is.
+  The line speaks ascii: toascii and topet change a character. The
+  commands of modem.h do that by themselves.
+
+SPRITES, CHARACTERS, PICTURES: sprite.h charset.h bitmap.h
+    if (bmopen(0)) return 1;            1 = the program is too long
+    bmcls(1, 0); bmline(0, 0, 319, 199, 1); bmtext(0, 0, "hello");
+    spopen(); spshape(0, ship); spset(0, 0, 7); spat(0, 100, 80);
+    spshow(0, 1);
+    spclose();
+  All three can be used together. The screen moves to $C800, and shapes,
+  characters and the picture are above it. Programs have to end below
+  $C800, and can not have #allram, which wants the same memory.
+  Close them before the program ends. Not together with REU overlays or
+  arrays you put at $D000 and up yourself.
+  puts and the like go on working. lowercase() does not: chrom(1) does.
+  Time (pal): a line across the screen 0.06 s, a circle of 90 dots 0.8 s, a
+  full screen box 0.5 s, 5 s to paint an empty screen. Moving a sprite takes
+  450 cycles, of 19656 in a picture. Moving all of the text by one
+  character takes longer than a picture: do that in steps, or it shows.
+
+INTERRUPTS: irq.h
+    irqframe(tick); irqsplit(150, 0x21, 6); ... irqstop();
+  tick() is a function of yours without arguments. It must not print, read
+  keys, use files, or call a function that the main program uses too: a
+  function has its variables only once. Always irqstop before the end.
+  Close or stop it before tapes, and do not use it with a modem.
+
+SOUND: sound.h
+    sndopen();
+    sndsound(0, SNDPULSE, 0, 9, 0, 0);
+    sndplay(0, "t120 l8 c e g > c4", 1);
+    irqframe(sndtick);
+    sndeffect(2, SNDNOISE, 6000, -200, 25);
+    ... irqstop(); sndclose();
+  sndtick takes 1300 cycles with nothing to do, and up to 7000 when notes
+  begin. sound.h has the language of the music.
+
+KEYS AND TIME: keys.h timer.h
+    keyscan(); if (keydown(KEYA)) ... if (keynew(KEYSPACE)) ...
+    waitms(500); clkset(12, 30, 0); clkget(&t); rndstart(); n = rndto(6);
+  keyscan once for each picture. keykernal(0) keeps the keys from being
+  typed as well, keykernal(1) before the end.
+  waitms is exact to 1 or 2 %. The clock does not know the time when the
+  C64 is turned on: set it.
+  The stopwatch has the timers of CIA 2: not with a user port modem or tape.
+  demo.c uses all of these: a and d move, space shoots, q ends it.
+
+OVERLAYS
+  A program with #export takes all 8 and 16 bit math along for its
+  overlays. For more:  #math 32   and   #math 64
+
+TAPE
+    if (tapebutton()) e = tapeload("game", buf, sizeof buf);
+    e = tapesave("game", buf, n, 0x0801);
+    tuload, tusave                  the same, fast
+    tapeboot("game", buf, n, 0x0801, 0);
+  They return 0 if all is well, and see tapeio.h. tapeh has the header.
+  Nothing uses the tape routines of the kernal, so JiffyDOS is fine.
+  But a C64 with JiffyDOS has no LOAD from tape: programs with these
+  libraries come from disk there. tapeboot tapes need the LOAD of a
+  normal kernal to start. tuload reads them too.
+  The screen is off, interrupts are off and the clock stands still
+  while they work. RUN/STOP or the recorder's stop key ends it.
+  Do not press RESTORE meanwhile. Close modem and user port first.
+  The normal format has everything twice, and the second copy repairs
+  the first. Turbo has it once: a read error is found, not repaired.
+  tapetool.c copies programs between disk (drive 8) and tape, up to
+  31999 bytes.
+
+PRINTERS: printer.h
+    if (propen(4, MPS801)) ...      1 = nobody there. or MPS802
+    prwide(1); prputs("report"); prwide(0);
+    prtext("sum"); prtab(20); prdec(n); prputs("");
+    prdots(0, columns, 480);        7 dots high. not on an 802
+    prbitmap(picture);  prscreen();  prpage();  prclose();
+  MPS801 is also for the 803 and 1525, MPS802 for the 1526 and 4023.
+
+PLOTTER: plotter.h
+    if (plopen(6)) ...              1 = nobody there
+    plcolor(PLRED); plline(0, 0, 479, -200); plcircle(240, -100, 80);
+    plmove(10, -300); pltext("hello", 1, 0); plnew(-320); plclose();
+  479 steps of 0.2 mm across. New paper is where y is negative.
+
+HP-GL: hpgl.h
+    plopen(6); hpopen(); hpput(c) for all there is; hpclose(); plclose();
+  hpgl.h has what it knows, and how to fit a plot to the paper.
+  plotfeed.c plots files, or what comes in on the user port as if the
+  C64 were an HP plotter. plotfsl.c is for the swiftlink. The sender
+  needs xon/xoff or rts, 8 bits, no parity, 1 stop bit. It may send 60
+  characters or so after it is told to stop, not many more.
+
+CARTRIDGES: cartio.h
+    #define CARD (IO1 + 0x20)       $DE20, for example. IO2 is $DF00
+    v = ioread(CARD);  iowrite(CARD, v);  ioreadw, iowritew: 16 bits
+    ioreadwb, iowritewb             16 bits with the high byte first
+    iobits(CARD, 0x0f, 5);          only the low 4 bits
+    iowait(CARD, 0x80, 0x80, 60);   until bit 7 is 1, a second at most
+    ioreadn(CARD, 1, buf, 512);     a block through one register
+    ioreadn(CARD, 2, buf, 512);     the same through two, in turn
+    ioreadn(CARD, 16, buf, 16);     16 registers in a row
+    ioreadx(sel, data, 7);          number 7 of those behind two others
+    iofound(CARD);  iotest(CARD, 0xff);   is there anything?
+  What the registers do is in the manual of the cartridge. A write to the
+  wrong one can switch the memory you are running in: freezers and game
+  cartridges do that at $DE00. An REU starts to copy with $DF01.
+  Interrupts of a cartridge are not covered.
+  cartpeek.c is a program to look at registers and change them.
+
+THE BARE USER PORT: userraw.h
+    uropen(0x0f);                   lines 0 to 3 are outputs
+    urset(2, 1);  urget(7);         one line. 8 or PA2 is pa2
+    urwrite(5);   urread();         all of pb0 to pb7
+    ursend(buf, n, 60);             a block, with a handshake
+    urrecv(buf, n, 60);
+    urclose();
+  Two C64s: pb0 to pb7, ground, pc2 to flag2 both ways. uropen(0) on
+  both, then one sends and the other receives.
+  pc2 gives a pulse with every urread, urwrite, urset, and urget of the
+  lines 0 to 7. The other side can take that for a byte.
+  Printers: urstrobe = 1 uses pa2 for the strobe.
+  RESTORE can swallow an edge on flag2. Not together with userport.h.
+  The lines carry 5 volts and very little current: a led needs a driver
+  chip or a transistor. Never connect an output to another output. The
+  port also has 9 volts ac on it: keep away from pins 10 and 11.
+  lights.c is an example.
+
+VARIABLES AND ENVIRONMENTS IN THE REU: shunt.h
+    shinit(8, spare, 2000);         bank 8 and up. no REU: into spare
+    s = shnew(4);                   a set with room for 4 copies
+    shadd(s, map, sizeof map);      a variable
+    shrange(s, 0x0400, 0x07e7);     from one address to another
+    shchips(s, 0xd800, 1000);       color ram or chip registers
+    shput(s, 0);  shget(s, 0);  shswap(s, 0);
+  Up to 16 sets with 32 ranges in all. The ranges of a set have to be
+  there before its first shput. A copy that was never put can not be got.
+  Overlays use the banks 0 to 7, each the one of its slot.
+  An overlay starts afresh with every ovuse. If it is to keep its
+  variables: ovuse it once, make a set of the memory it is in, and use
+  shput before it goes and shget instead of ovuse.
+  Do not put the zero page, the stack, or shunt's own variables in a set.
+  For a set that holds open files or a modem's buffers there is no way
+  back: only memory is restored.
+  undo.c is an example.
+
+MORE MEMORY: #allram
+  As the first line of a program. The ROMs and the chips are switched
+  out, and arrays of 256 bytes or more without starting values go to
+  $D000-$FF7F: 12K more, and no REU is needed. cc does this itself.
+  Calls of the KERNAL and interrupts work as always. The libraries
+  switch the chips in when they need them. Your own #asm has to do it:
+    ioin          (changes A and the flags)
+    sta $d020
+    ioout
+  dload and dsave work byte by byte then, which is slower.
+  Overlays: put them below $D000.
+
+ASSEMBLY
+  Values are in A (8 bits), A/X (16), or WA (32, 64: 8 bytes at $45).
+  A routine with 2 or more arguments starts with   args n   and finds
+  them at arg, arg+2... An argument of 8 bits takes 2 bytes, and only the
+  first is good. If the last argument has 32 or 64 bits, or is the only
+  one and has that size:   argb n   with the number of bytes of them all.
+  Zero page: $22-$25 $45-$4C $57-$66 $69-$6E $FB-$FE
+
+  #asm in C, and .s files, which cc compiles too (source: math16.s):
+    label lda #<table     @1 is a label until the next one without @
+    = .byte .word .text .fill .ifdef .ifndef .else .endif
+    + - * /  * for here  < > for the low and high half of all that follows
+    args argb ioin ioout
+  Macros of your own, .if and .include are not there: that is what masm is
+  for. Names of the zero page in c64.i that cc does not know (it knows
+  status fa pntr tblx rvs time r6510) work, but may take a byte more.
+
+THE COMPILER ITSELF
+  cc.c and link.c are in C, and cc makes both:
+    source: cc.c     program: newcc          about 10 minutes and the disk
+    source: link.c   program: newlink
+  This needs a 1571, 1581 or the like: cc.c has 320 blocks.
+  bootstrap.txt has the whole way, from a C64 with nothing.
+  If there is no cc, small c makes the first one. It is in masm assembly,
+  and writes assembly for masm:
+    masm:     G 0801 "SCMAIN.S" "SMALLC"     (smallc-1541.d64)
+    small c:  CC.C to CC.S, LINK.C to LINK.S (bootstrap.d81)
+    masm:     G 0801 "CC.S" "CC"    G 0801 "LINK.S" "LINK"
+    cc:       crt.s, kernal.i, c64.i, math8.s and so on: the .o files
+    cc:       cc.c and link.c once more. The rest are the C libraries.
+  Small c has the same language, but no #if and #elif, it does not watch
+  over const, and has no \x and no arguments for main. cc.c does without
+  them, so keep it that way. It knows no .o files, and makes programs
+  by way of masm: with libfoo.s and libfoo.n, which it writes for a source
+  with #library. There u is for the labels, another one for each library:
+  a letter c to z, a digit, or two letters.
+
+LIMITS OF CC
+  600 names at a time, 199 functions, 3700 characters for names, 128 cases
+  in a switch. cc.c itself uses 532, 199 and 3050. link: a program with
+  its libraries may have 1000 names and 600 parts.
+
+DISKS
+  cc.d81              cc, link, masm, monitor, all libraries, the examples
+  cc-1541.d64         cc and link with screen, disk, reu, strings, keys and
+                      time, and 210 blocks for you. For others copy the .h
+                      and .o (.r) from cc.d81
+  bootstrap.d81       all sources: cc, link, runtime, libraries. small c
+  smallc-1541.d64     small c in masm assembly
+
+NOT THERE
+  float, typedef, union, goto, 2-D arrays, function pointers,
+  macros with arguments, copying whole structs. Names in lower case,
+  19 characters. Lines of 255 characters.

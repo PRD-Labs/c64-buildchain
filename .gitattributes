@@ -1,0 +1,6 @@
+* -text
+*.prg binary
+*.d64 binary
+*.d81 binary
+*.o binary
+*.r binary
