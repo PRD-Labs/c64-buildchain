@@ -1,4 +1,4 @@
-/* the 1351 mouse. compile it to libmouse.s */
+/* prd labs cc library: the 1351 mouse */
 #library "libmouse.n" m
 #include "mouse.h"
 

@@ -1,4 +1,4 @@
-/* math with 32 bits. compile it to libm32.s */
+/* prd labs cc library: math with 32 bits */
 #library "libm32.n" g
 #include "math32.h"
 

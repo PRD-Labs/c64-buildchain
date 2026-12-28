@@ -1,0 +1,184 @@
+PRD LABS BUILD CHAIN: FROM A BARE C64 TO CC
+
+  1  a BASIC listing        makes  MON      the monitor
+  2  hex, typed into MON    makes  ASM      assembler without labels
+                            and    SEQW     writes text files
+  3  ASM                    makes  LASM     assembler with labels
+  4  LASM                   makes  MASM     macro assembler
+  5  MASM                   makes  MASM     from its real source
+  6  MASM                   makes  SMALLC   small c
+  7  SMALLC, then MASM      make   CC, LINK the first ones
+  8  CC                     makes  the runtime: crt.o and so on
+  9  CC and LINK            make   CC, LINK the final ones
+ 10  CC                     makes  the libraries
+
+  Each step needs only what the steps before it made, and source text.
+  You can start anywhere: the disks have the result of each step too.
+  The times are for a PAL C64, without the disk, which adds to them.
+
+WHAT YOU NEED
+  1-tools.d64             steps 3 and 4      1541
+  2-masm.d64              step 5             1541
+  3-smallc.d64            step 6             1541. 641 of 664 blocks are used
+  4-cc.d81                steps 7 to 10      a 1581 or larger: up to 3100
+                                             blocks at a time. No REU.
+  monitor.bas  asm-hex.txt  seqw-hex.txt            to type in
+  All drives here are number 8. If yours is 9, write 09 in the monitor and
+  ,9 in BASIC. The programs go on with the drive they were loaded from.
+  Work on copies of the disks. An assembler does not write over a file: to
+  make one again, remove the old one first:
+    OPEN 1,8,15,"S0:MASM":CLOSE 1
+  To see only that the chain works, use another name instead, as below.
+
+STEP 1  THE MONITOR
+  Type in monitor.bas, 125 lines, and SAVE it. RUN reads the numbers and
+  checks each line: CHECK LINE 1450 means that line has a mistake.
+    RUN
+    NEW
+    SYS 49152
+    S "MON" 08 C000 C371
+  The monitor shows a dot and waits:
+    M C000 C010    show memory         :C000 A9 00    change it
+    G C400         run                 R              registers
+    L "NAME" 08    load                S "NAME" 08 C000 C371   save
+    X              back to BASIC       SYS 49152      and in again
+  From disk, now and in all later steps:
+    LOAD"MON",8,1
+    NEW
+    SYS 49152
+
+STEP 2  THE FIRST ASSEMBLER, AND A WAY TO WRITE TEXT
+  In the monitor, type in asm-hex.txt: first the small checker, then
+  the assembler, 1128 bytes. After the first line of a part the monitor
+  gives you the addresses, you only type the bytes. RETURN alone ends it.
+    G 033C
+  shows a checksum for each row. Compare them with the list there. Then:
+    S "ASM" 08 C400 C867
+  Type in seqw-hex.txt, 176 bytes, the same way:
+    S "SEQW" 08 033C 03EB
+  A first try of both:
+    G 033C "TRY.S,S,W"
+     ORG $2000
+     LDA #$41
+     JMP $FFD2
+    .
+    L "ASM" 08
+    G C400 "TRY.S" "TRY"
+    L "TRY" 08
+    G 2000                 prints an A
+  The lines of the program start with a blank. The one with only a full
+  stop ends the text.
+
+STEP 3  THE LABEL ASSEMBLER                         1-tools.d64
+  Its source LASM.S is written for ASM: addresses in place of labels.
+  The disk has a LASM. Remove it, or call yours LASM2.
+    L "ASM" 08
+    G C400 "LASM.S" "LASM"                          4 seconds
+  It is done when CE07 shows, the end of the program.
+  To check it, LASM makes itself, from the source with labels:
+    L "LASM" 08
+    G C400 "LASM.L" "LASM3"
+  Must say  END CE07 0 ERRORS
+
+STEP 4  THE MACRO ASSEMBLER                         same disk
+  MASM.L is MASM's source without macros, so that LASM can read it.
+    L "LASM" 08
+    G C400 "MASM.L" "MASM"                          2 minutes
+  END 2867 0 ERRORS
+
+STEP 5  MASM FROM ITS REAL SOURCE                   2-masm.d64
+    L "MASM" 08            from the disk of step 4
+  Now change the disk. The new one has a MASM: remove it, or say MASM2.
+    G 0801 "MASM.S" "MASM"                          40 seconds
+  END 2867 0 ERRORS. It is the same program, byte for byte.
+  The monitor is here too, and MASM makes that as well:
+    G 0801 "MON.S" "MON2"
+
+STEP 6  SMALL C                                     3-smallc.d64
+    L "MASM" 08            from the disk of step 5
+  Change the disk.
+    G 0801 "SCMAIN.S" "SMALLC"                      4 minutes
+  END 8681 0 ERRORS. The source on this disk has no comments, they would
+  not fit. The one with comments is in source/smallc.
+
+STEP 7  THE FIRST CC                                4-cc.d81
+  This disk has SMALLC, MASM and MON already, the same as yours. Its CC and
+  LINK do not exist yet. In BASIC (X leaves the monitor):
+    LOAD"SMALLC",8
+    RUN
+    source: CC.C           masm source: CC.S        7 minutes
+  and once more, with LOAD"SMALLC",8 before it:
+    source: LINK.C         masm source: LINK.S      1.5 minutes
+  Both must say 0 ERRORS. Then the monitor and MASM:
+    LOAD"MON",8,1
+    NEW
+    SYS 49152
+    L "MASM" 08
+    G 0801 "CC.S" "CC"                              5 minutes
+    G 0801 "LINK.S" "LINK"                          1 minute
+  END B446 and END 3089, both with 0 ERRORS. Say X. Remove CC.S and LINK.S,
+  there would not be room for all of the next steps:
+    OPEN 1,8,15,"S0:CC.S":CLOSE 1
+    OPEN 1,8,15,"S0:LINK.S":CLOSE 1
+
+STEP 8  THE RUNTIME                                 same disk
+  For each of these:       LOAD"CC",8    RUN    source: CRT.S
+    CRT.S      MATH8.S    MATH16.S    MATH32.S    MATH64.S    WIDE.S
+    LIBSCR.S   LIBDISK.S  LIBREU.S    MAINARGS.S  KERNAL.I    C64.I
+  and this one with RETURN at "program:"
+    DISK2.C
+  They make CRT.O and so on, and a .R for programs with #allram where that
+  is different. Now cc can make programs. The first one compares files:
+    LOAD"CC",8
+    RUN
+    source: SAMEFILE.C     program: SAMEFILE
+
+STEP 9  CC MAKES ITSELF                             same disk
+    LOAD"CC",8    RUN      source: LINK.C   program: LINK2     2.5 minutes
+    LOAD"CC",8    RUN      source: CC.C     program: CC2       10 minutes
+  These are one byte shorter than those of step 7, as link leaves out what
+  nobody uses, and masm does not. They take the place of the first ones:
+    OPEN 1,8,15
+    PRINT#1,"S0:CC":PRINT#1,"S0:LINK"
+    PRINT#1,"R0:CC=CC2":PRINT#1,"R0:LINK=LINK2"
+    CLOSE 1
+  The proof: they make themselves again, and nothing changes.
+    LOAD"CC",8    RUN      source: LINK.C   program: LINK3
+    LOAD"CC",8    RUN      source: CC.C     program: CC3
+    LOAD"SAMEFILE",8  RUN  first file: CC     second file: CC3
+    LOAD"SAMEFILE",8  RUN  first file: LINK   second file: LINK3
+  must say  THE SAME: 44102 BYTES  and  10377 BYTES. Remove CC3 and LINK3.
+  The CC and LINK on cc.d81 are these two.
+
+STEP 10  THE LIBRARIES                              same disk
+  LOAD"CC",8 and RUN for each, with RETURN at "program:". Any order.
+    STRINGS.C   PORTS.C     JOY.C       PADDLE.C    KOALA.C     MOUSE.C
+    PEN.C       SERIAL.C    USERPORT.C  SWIFTLINK.C MODEM.C     SHUNT.C
+    USERRAW.C   TAPEIO.C    TAPE.C      TURBO.C     TAPEBOOT.C  CARTIO.C
+    PRINTER.C   PLOTTER.C   HPGL.C      VIC.C       IRQ.C       KEYS.C
+    TIMER.C     SPRITE.C    CHARSET.C   BITMAP.C    SOUND.C
+    MATH8.C     MATH16.C    MATH32.C    MATH64.C
+  CC, LINK, all .H, .O and .R files are what a working disk needs. That is
+  cc.d81. HELLO.C is there for a last try.
+
+IF YOU HAVE ONLY THE PRINTOUT
+  Steps 1 and 2 are typed in anyway. After that every source is a text
+  file, and SEQW writes it: G 033C "LASM.S,S,W", and "LASM.S,S,A" to go on
+  another day. Remember the blank at the start of a line.
+  A line can have 79 characters. That is enough up to step 5. In small c
+  some comments are longer: leave them out. So are three .TEXT lines: make
+  two of each, .TEXT "ONE" and .TEXT "TWO". cc.c, link.c and some of the
+  libraries have long lines too: break those at a blank. That changes
+  nothing, but a #define has to stay on one line.
+  Keys for C:  { SHIFT +   } SHIFT -   | C= -   ~ SHIFT up arrow
+               _ left arrow   \ pound   ^ up arrow
+  Instead of { and } also <% and %>.
+  Steps 3 to 6 need LASM.S, MASM.L, the sources of MASM, those of small c
+  and CRT.S, LIBSCR.S, LIBDISK.S, LIBDIR.S, LIBDIR.N, MATH8.S to MATH64.S,
+  WIDE.S and C64.I, which it uses too.
+
+IF IT GOES WRONG
+  FILE EXISTS or a drive error   the file is there already: remove it.
+  A step says it is fine, the next one crashes   compare the block count of
+  the result with the one on the disk that came with this.
+  OUT OF MEMORY at LOAD          type NEW first.

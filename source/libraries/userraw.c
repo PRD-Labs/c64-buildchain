@@ -1,4 +1,4 @@
-/* the bare lines of the user port. compile it to libraw.s */
+/* prd labs cc library: the bare lines of the user port */
 #library "libraw.n" v
 #include "userraw.h"
 

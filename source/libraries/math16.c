@@ -1,4 +1,4 @@
-/* math with 16 bits. compile it to libm16.s */
+/* prd labs cc library: math with 16 bits */
 #library "libm16.n" e
 #include "math16.h"
 

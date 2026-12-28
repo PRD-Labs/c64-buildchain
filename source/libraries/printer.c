@@ -1,4 +1,4 @@
-/* commodore's matrix printers. compile it to libprint.s */
+/* prd labs cc library: commodore's matrix printers */
 #library "libprint.n" 1
 #include "printer.h"
 

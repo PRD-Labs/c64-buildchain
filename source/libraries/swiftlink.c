@@ -1,4 +1,4 @@
-/* serial line at a swiftlink. compile it to libsl.s */
+/* prd labs cc library: serial line at a swiftlink */
 #library "libsl.n" s
 #include "swiftlink.h"
 

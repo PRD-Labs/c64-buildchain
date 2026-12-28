@@ -1,4 +1,4 @@
-/* pictures. compile it to libbit.s */
+/* prd labs cc library: pictures */
 #library "libbit.n" bm
 #include "bitmap.h"
 

@@ -1,4 +1,4 @@
-/* characters, tiles, scrolling. compile it to libchars.s */
+/* prd labs cc library: characters, tiles, scrolling */
 #library "libchars.n" ch
 #include "charset.h"
 

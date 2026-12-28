@@ -1,4 +1,4 @@
-/* all keys at once. compile it to libkeys.s */
+/* prd labs cc library: all keys at once */
 #library "libkeys.n" ke
 #include "keys.h"
 

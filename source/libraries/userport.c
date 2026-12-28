@@ -1,4 +1,4 @@
-/* serial line at the user port. compile it to libup.s */
+/* prd labs cc library: serial line at the user port */
 #library "libup.n" q
 #include "userport.h"
 

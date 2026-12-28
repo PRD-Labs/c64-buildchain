@@ -1,4 +1,4 @@
-/* the recorder: motor, keys, pulses in and out. compile it to libtio.s */
+/* prd labs cc library: the recorder: motor, keys, pulses in and out */
 #library "libtio.n" w
 #include "tapeio.h"
 

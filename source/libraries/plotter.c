@@ -1,4 +1,4 @@
-/* the 1520 plotter. compile it to libplot.s */
+/* prd labs cc library: the 1520 plotter */
 #library "libplot.n" 2
 #include "plotter.h"
 

@@ -1,4 +1,4 @@
-/* joysticks. compile it to libjoy.s */
+/* prd labs cc library: joysticks */
 #library "libjoy.n" j
 #include "joy.h"
 

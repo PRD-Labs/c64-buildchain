@@ -1,4 +1,4 @@
-/* sprites. compile it to libsprite.s */
+/* prd labs cc library: sprites */
 #library "libsprite.n" sp
 #include "sprite.h"
 

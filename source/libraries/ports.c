@@ -1,4 +1,4 @@
-/* the lines of the controller ports. compile it to libport.s */
+/* prd labs cc library: the lines of the controller ports */
 #library "libport.n" i
 #include "ports.h"
 

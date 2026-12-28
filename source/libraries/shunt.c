@@ -1,4 +1,4 @@
-/* sets of variables, in the reu or in spare memory. compile it to libshunt.s */
+/* prd labs cc library: sets of variables, in the reu or in spare memory */
 #library "libshunt.n" r
 #include "shunt.h"
 

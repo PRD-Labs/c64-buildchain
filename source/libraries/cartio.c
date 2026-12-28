@@ -1,4 +1,4 @@
-/* the registers of a cartridge. compile it to libcart.s.
+/* prd labs cc library: the registers of a cartridge.
    lda and sta with the plain address only: with an index, or through a pointer,
    the 6502 can read the register once more than it should */
 #library "libcart.n" 0

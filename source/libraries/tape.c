@@ -1,4 +1,4 @@
-/* tape in the format of the kernal. compile it to libtape.s.
+/* prd labs cc library: tape in the format of the kernal.
    all of it is made of three pulses, short, medium and long. a bit is two of
    them: 0 = short medium, 1 = medium short. a byte: long medium, 8 bits from the
    lowest one, and a bit that makes the number of ones odd. a block: a leader

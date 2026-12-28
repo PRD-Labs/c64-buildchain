@@ -1,4 +1,4 @@
-/* light pens. compile it to libpen.s */
+/* prd labs cc library: light pens */
 #library "libpen.n" n
 #include "pen.h"
 

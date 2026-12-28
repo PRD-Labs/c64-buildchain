@@ -1,4 +1,4 @@
-/* hayes modems. compile it to libmodem.s */
+/* prd labs cc library: hayes modems */
 #library "libmodem.n" t
 #include "modem.h"
 

@@ -1,4 +1,4 @@
-/* paddles. compile it to libpad.s */
+/* prd labs cc library: paddles */
 #library "libpad.n" k
 #include "paddle.h"
 

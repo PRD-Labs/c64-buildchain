@@ -1,4 +1,4 @@
-/* tape in the format of turbo tape 64. compile it to libturbo.s.
+/* prd labs cc library: tape in the format of turbo tape 64.
    a pulse is a bit: 208 cycles = 0, 320 = 1. the highest bit comes first. a
    block: many bytes 2, then 9 to 1, a byte that says what it is, and the data.
    0 is a program, with all of it xored at the end. 1 and 2 are headers */

@@ -1,4 +1,4 @@
-/* math with 64 bits. compile it to libm64.s */
+/* prd labs cc library: math with 64 bits */
 #library "libm64.n" h
 #include "math64.h"
 

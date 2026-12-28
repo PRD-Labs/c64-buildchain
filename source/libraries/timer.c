@@ -1,4 +1,4 @@
-/* time and random numbers. compile it to libtimer.s */
+/* prd labs cc library: time and random numbers */
 #library "libtimer.n" ti
 #include "timer.h"
 

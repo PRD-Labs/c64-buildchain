@@ -1,4 +1,4 @@
-/* directory and relative files. compile it to libdir.s */
+/* prd labs cc library: directory and relative files */
 #library "libdir.n" f
 #include "disk.h"
 

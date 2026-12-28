@@ -1,4 +1,4 @@
-/* interrupts at lines of the screen. compile it to libirq.s */
+/* prd labs cc library: interrupts at lines of the screen */
 #library "libirq.n" ir
 #include "irq.h"
 

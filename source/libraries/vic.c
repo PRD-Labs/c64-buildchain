@@ -1,4 +1,4 @@
-/* the vic in the last 16K. compile it to libvic.s */
+/* prd labs cc library: the vic in the last 16K */
 #library "libvic.n" vi
 #include "vic.h"
 

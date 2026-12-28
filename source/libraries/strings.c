@@ -1,4 +1,4 @@
-/* the strings library. compile it to libstr.s */
+/* prd labs cc library: the strings library */
 #library "libstr.n" c
 #include "strings.h"
 

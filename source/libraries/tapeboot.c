@@ -1,4 +1,4 @@
-/* tapes that start by themselves. compile it to libtboot.s.
+/* prd labs cc library: tapes that start by themselves.
    the first file is one for the kernal's LOAD, and only 2 bytes long: it
    changes the vector at $0302, where basic goes when it is ready. that points
    to $0351, into the buffer that still has the header of the file. behind the

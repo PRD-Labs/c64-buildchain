@@ -1,4 +1,4 @@
-/* the koala pad. compile it to libkoala.s */
+/* prd labs cc library: the koala pad */
 #library "libkoala.n" l
 #include "koala.h"
 

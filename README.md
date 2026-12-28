@@ -1,13 +1,20 @@
-# c64-buildchain
+# PRD Labs C64 build chain
 
-A development system for the Commodore 64 that runs on the Commodore 64: a
-monitor, assemblers, a C compiler and its libraries. It starts from a BASIC
-listing you can type in, and ends with a C compiler that compiles itself.
+A development system for the Commodore 64 that runs on the Commodore 64. It starts
+from a BASIC listing you can type in, and ends with a C compiler that compiles
+itself.
 
-    BASIC listing -> monitor -> assembler in hex -> LASM -> MASM
-      -> Small C -> first cc and link -> final cc and link -> libraries
+| Tool | | Written in |
+|---|---|---|
+| **PRD Labs MON** | machine language monitor | assembly, typed in from BASIC |
+| **PRD Labs ASM** | assembler without labels | assembly, typed in as hex |
+| **PRD Labs SEQW** | writes text files | assembly, typed in as hex |
+| **PRD Labs LASM** | assembler with labels | built by ASM, then by itself |
+| **PRD Labs MASM** | macro assembler | built by LASM, then by itself |
+| **PRD Labs Small C** | makes the first `cc` | MASM assembly |
+| **PRD Labs CC** and **LINK** | C compiler and linker | C, built by Small C, then by themselves |
 
-**It has been tested on a simulated C64 only, not on real hardware yet.**
+**All of it has been tested on a simulated C64 only, not on real hardware yet.**
 
 ## Start here
 
@@ -21,24 +28,22 @@ Put `disks/cc.d81` or `disks/cc-1541.d64` in drive 8:
 `cc` writes an object file and starts `link`, which writes the program. An REU is
 not needed.
 
-- [cc-manual.txt](cc-manual.txt): the language, the libraries, the limits
-- [bootstrap.txt](bootstrap.txt): the whole chain, step by step, from a bare C64
-- [bootstrap/masm-manual.txt](bootstrap/masm-manual.txt): the macro assembler
+- [manuals/cc.txt](manuals/cc.txt): the language, the libraries, the limits
+- [manuals/masm.txt](manuals/masm.txt): the macro assembler
+- [manuals/bootstrap.txt](manuals/bootstrap.txt): the whole chain, step by step,
+  from a bare C64
 
 ## What is where
 
 | | |
 |---|---|
-| `cc.prg` `link.prg` `smallc.prg` | the compiler, its linker, and the bootstrap compiler |
-| `disks/` | disk images: `cc` for daily use, the others for the bootstrap |
-| `bootstrap/` | the listings to type in |
-| `source/` | `cc.c`, `link.c`, the runtime, the libraries, Small C, MASM, the first tools |
-| `source/host/` | to compile `cc.c` on a PC with gcc |
+| `programs/` | the tools, ready to run |
+| `disks/` | `cc.d81` and `cc-1541.d64` for daily use, `1-` to `4-` for the bootstrap |
+| `type-in/` | the listings for the first two steps |
 | `libraries/` | headers and object files (`.r` is for programs with `#allram`) |
 | `examples/` | programs, with source |
+| `source/` | every tool, the runtime and the libraries |
+| `source/cc/host/` | to compile `cc` on a PC with gcc |
 
-## Two compilers
-
-`cc` and `link` are written in the C dialect that `cc` compiles. Small C is
-written in MASM assembly and writes assembly for MASM. It is only there to make
-the first `cc`, so `cc.c` and `link.c` use nothing that Small C does not know.
+`cc.c` and `link.c` use nothing that Small C does not know, so there is always a
+way back to a working compiler. Please keep it that way.

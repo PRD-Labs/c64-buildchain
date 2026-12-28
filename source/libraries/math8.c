@@ -1,4 +1,4 @@
-/* math with 8 bits. compile it to libm8.s */
+/* prd labs cc library: math with 8 bits */
 #library "libm8.n" d
 #include "math8.h"
 

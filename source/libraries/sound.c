@@ -1,4 +1,4 @@
-/* sound. compile it to libsnd.s */
+/* prd labs cc library: sound */
 #library "libsnd.n" so
 #include "sound.h"
 

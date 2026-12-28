@@ -1,4 +1,4 @@
-/* serial lines, what does not depend on the hardware. compile it to libser.s */
+/* prd labs cc library: serial lines, what does not depend on the hardware */
 #library "libser.n" o
 #include "serial.h"
 
