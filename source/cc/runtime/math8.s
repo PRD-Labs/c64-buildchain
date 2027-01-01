@@ -1,5 +1,5 @@
 ; Copyright (C) 2026 PRD Labs
-; SPDX-License-Identifier: GPL-3.0-or-later
+; SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1
 ; 8 bit math: a (left) op x, answer in a.
 ; adding and so on needs no routine
  .ifdef nbdiv

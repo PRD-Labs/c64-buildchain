@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* the registers of a cartridge, whatever it is.
    a cartridge has two pages of them: IO1 is $de00 to $deff, IO2 $df00 to $dfff.
    where its registers are and what they do is in its manual:

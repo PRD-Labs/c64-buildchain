@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* prd labs cc library: the 1351 mouse */
 #library "libmouse.n" m
 #include "mouse.h"

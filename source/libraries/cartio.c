@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* prd labs cc library: the registers of a cartridge.
    lda and sta with the plain address only: with an index, or through a pointer,
    the 6502 can read the register once more than it should */

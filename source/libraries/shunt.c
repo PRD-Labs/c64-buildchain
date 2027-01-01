@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* prd labs cc library: sets of variables, in the reu or in spare memory */
 #library "libshunt.n" r
 #include "shunt.h"

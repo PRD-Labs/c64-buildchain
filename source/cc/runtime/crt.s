@@ -1,5 +1,5 @@
 ; Copyright (C) 2026 PRD Labs
-; SPDX-License-Identifier: GPL-3.0-or-later
+; SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1
 ; prd labs cc: runtime for its programs
 ; values are in a/x (low, high)
  .ifndef c64inc

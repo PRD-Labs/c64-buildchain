@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* a light pen. it works in port 1 only, and on a tube: the pen sees the beam go
    by, and the video chip notes where that was. so it needs some light: it sees
    nothing where the screen is black. x is good to 2 dots.

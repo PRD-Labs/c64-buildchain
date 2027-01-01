@@ -1,5 +1,5 @@
 ; Copyright (C) 2026 PRD Labs
-; SPDX-License-Identifier: GPL-3.0-or-later
+; SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1
 ; 64 bit math: wa op wb, answer in wa. ascending
 ; loops count x up to 0 so that c lives
  .ifdef nqdiv

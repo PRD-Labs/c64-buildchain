@@ -1,5 +1,5 @@
 ; copyright (c) 2026 prd labs
-; spdx-license-identifier: gpl-3.0-or-later
+; spdx-license-identifier: gpl-3.0-or-later with gcc-exception-3.1
 ; commodore 64 symbols
 ; .include "c64.i"
 .ifndef c64inc

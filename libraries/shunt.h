@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* variables and other memory, out to the reu and back.
    a set is a list of ranges that belong together: one variable, or all that
    makes up an environment. each set has room for as many copies as you like, up

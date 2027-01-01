@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* the bare lines of the two controller ports. port is 1 or 2, as it says on the
    c64. what plugs in there has headers of its own: joy.h paddle.h koala.h
    mouse.h pen.h. they include this one */

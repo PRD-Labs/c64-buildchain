@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* a serial line: what the two drivers have in common. do not include this one,
    but the one for your hardware. it has the same functions:
      userport.h    the user port: 300 to 2400 baud

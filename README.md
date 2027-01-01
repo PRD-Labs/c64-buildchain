@@ -61,6 +61,12 @@ version. It comes without any warranty. See [LICENSE](LICENSE).
 The name **PRD Labs** is a trademark and is not covered by that license. Changed
 versions need a name of their own. See [TRADEMARK.md](TRADEMARK.md).
 
-Programs made with `cc` contain parts of its runtime and libraries, which are
-under the same license. If you pass such a program on, the GPL applies to it too.
-Programs made with MASM contain only what you wrote.
+**Your own programs can have any license you like**, closed ones included. What
+`cc` puts into them, the runtime, the libraries and the headers, has the GCC
+Runtime Library Exception 3.1 as an additional permission: see
+[LICENSE.RUNTIME](LICENSE.RUNTIME). It is the one the GNU compilers use, and works
+for any compiler. It covers `libraries/`, `source/libraries/`,
+`source/cc/runtime/`, and `c64.i` and `macros.i` of MASM. If you change one of
+these files and pass on the changed file, that file stays under the GPL.
+
+The tools themselves and the examples are under the GPL without the exception.

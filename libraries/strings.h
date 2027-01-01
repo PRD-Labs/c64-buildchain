@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* strings and characters. a string ends with a 0.
    lower case letters are 65 to 90, capitals 193 to 218 or 97 to 122 */
 #ifndef STRINGSH

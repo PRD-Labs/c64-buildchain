@@ -1,5 +1,5 @@
 ; Copyright (C) 2026 PRD Labs
-; SPDX-License-Identifier: GPL-3.0-or-later
+; SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1
 ; argc and argv for main. programs with
 ; int main(int argc, char **argv) have it.
 ; RUN:REM one "number two" gives 3 of

@@ -1,6 +1,9 @@
 PRD LABS CC - C COMPILER FOR THE C64
 Copyright (C) 2026 PRD Labs. License: GPL-3.0-or-later
 
+Your programs can have any license: the runtime, libraries and headers have
+the GCC Runtime Library Exception 3.1. See LICENSE.RUNTIME.
+
 MAKING A PROGRAM
     LOAD"CC",8
     RUN

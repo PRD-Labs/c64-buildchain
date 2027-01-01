@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* programs on tape in the format of turbo tape 64, 1983, and all that came after
    it. about 450 bytes a second.
    what the functions return is in tapeio.h, and the last header in tapeh.

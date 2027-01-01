@@ -1,4 +1,5 @@
-/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 PRD Labs
+   SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1 */
 /* a modem at the user port. the computer times every single bit itself: at 2400
    baud, and when both sides send, that takes most of its time. so read with
    serread then, and leave the sprites off. the lines are those of the commodore
