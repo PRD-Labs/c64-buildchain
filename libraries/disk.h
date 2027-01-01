@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* disk drive. files are numbers from 2 to 14 */
 #ifndef DISKH
 #define DISKH

@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* shows both controller ports live. run/stop ends it */
 #include "screen.h"
 #include "joy.h"

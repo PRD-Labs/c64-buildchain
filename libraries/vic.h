@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* room for graphics: the vic chip moves to the last 16K of memory, most of which
    is hidden from programs, so this costs a program only 1K. sprite.h, charset.h
    and bitmap.h all build on it, and can be used together. they call gfxopen

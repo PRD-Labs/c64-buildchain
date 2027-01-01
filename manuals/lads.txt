@@ -1,0 +1,157 @@
+PRD LABS MASM - USING LADS SOURCE
+
+  LADS is the assembler from Richard Mansfield's Second Book of Machine
+  Language. Its instructions, labels and comments are nearly those of MASM.
+  Its files are not: a LADS source is a BASIC program with line numbers, and
+  MASM reads plain text. So there are three steps:
+    1  LIST the source into a text file
+    2  let LADS.BAS change what is different
+    3  assemble, and fix what MASM complains about
+  Keep the original. All of it is done on copies.
+
+STEP 1  FROM BASIC TO TEXT
+  For each file of the source, in BASIC:
+    LOAD"MAIN",8
+    OPEN 2,8,2,"MAIN.T,S,W":CMD 2:LIST
+    PRINT#2:CLOSE 2
+  LIST turns everything back to the letters that were typed, also where a
+  label has a BASIC word in it. MAIN.T has the line numbers still, and
+  READY. at the end. Step 2 takes both away.
+
+STEP 2  LADS.BAS
+  It is on 2-masm.d64 as LADS, and at the end of this text to type in.
+  For each file:
+    LOAD"LADS",8
+    RUN
+    LISTED FILE? MAIN.T
+    MASM FILE? MAIN.S
+  It shows each line it writes. It needs about 30 seconds for 1000
+  characters. The new file has to have a name that is not on the disk yet.
+
+  What it does:
+    LADS                          MASM
+    10 START LDA #0               START LDA #0          no line numbers
+    20 INY:BNE LOOP               INY                   one line for each
+                                  BNE LOOP
+    30 LDA #"A                    LDA #'A
+    40 .BYTE 10 15 75             .BYTE 10,15,75
+    50 .BYTE "TEXT                .BYTE "TEXT"          both quotes
+    60 .FILE PART2                .FILE "PART2"
+    70 .END MAIN                  ;.END MAIN            not needed
+    80 .D OBJ  .O .P .S .H .NH    ;.D OBJ and so on     see below
+  Colons in comments and in quotes stay as they are.
+
+STEP 3  CHANGE BY HAND
+  File names. .FILE "PART2" has to name the new file. If you called it
+  PART2.S, change the line. Names from an Atari begin with D: and that has
+  to go.
+
+  Labels. MASM allows letters and digits, a letter first, and 20 characters.
+  LADS allows any length, and other characters after the first. MASM says
+    NAME TOO LONG      give it a shorter name everywhere
+    UNKNOWN OPCODE     often a . or the like in a name
+    UNDEFINED          can be a label called ORG: that is a command here
+  Two long names must not become the same one.
+
+  Zero page. Both assemblers want these names before they are used, so the
+  order is fine as it is. A number in the line itself is different: LDA $FB
+  is short, and LDA $00FB takes a full address in MASM.
+
+  The start address. It can only go up. MASM says BAD OR MISSING ORG if *=
+  goes back.
+
+  Typing from the book. Its listings put < and > behind the name. In front
+  is what LADS and MASM both read:
+    LDA #STARTLINE>      type  LDA #>STARTLINE
+
+STEP 4  ASSEMBLE
+  In the monitor, with the first file of the chain:
+    L "MASM" 08
+    G 0801 "MAIN.S"                checks only
+    G 0801 "MAIN.S" "PROGRAM"      writes the program
+  The rest of the chain comes by itself with .FILE.
+
+  In place of the LADS commands:
+    .D NAME        the second name after G 0801
+    .O             there is none: MASM writes to disk only. L "PROGRAM" 08
+                   loads it afterwards
+    .S  .NS        .LIST and .NOLIST, a line each
+    .P  .NP        none
+    .H  .NH        none, addresses are hex
+    .END NAME      leave it out. MASM finds its own way back for pass 2
+
+WHAT IS THE SAME
+    *= 864   *= $0360              the start, and moving on later. The gap
+                                   is filled with 0
+    SCREEN = 1024
+    LDA SCREEN+256
+    LDA #<TABLE   LDA #>TABLE      also with + : #<TABLE+32
+    ASL                            for the accumulator
+    ; comment
+  An instruction may begin in the first column, as it does in LADS.
+
+TO BE SURE
+  If you have the program that LADS made, compare the two files with
+  SAMEFILE (examples/samefile.c). They should be the same, byte for byte. If
+  not, look first at names in the zero page.
+
+AN EXAMPLE
+  LADS                                    after LADS.BAS
+  10 *= $4000                             *= $4000
+  20 .D HELLO.OBJ                         ;.D HELLO.OBJ
+  30 POINTER = $FB                        POINTER = $FB
+  40 LDA #<TEXT:STA POINTER               LDA #<TEXT
+                                          STA POINTER
+  50 LDA #>TEXT:STA POINTER+1             LDA #>TEXT
+                                          STA POINTER+1
+  60 LDY #0                               LDY #0
+  70 LOOP LDA (POINTER),Y:BEQ DONE        LOOP LDA (POINTER),Y
+                                          BEQ DONE
+  80 JSR $FFD2:INY:BNE LOOP               JSR $FFD2
+                                          INY
+                                          BNE LOOP
+  90 DONE RTS                             DONE RTS
+  100 TEXT .BYTE "HELLO":.BYTE 13 0       TEXT .BYTE "HELLO"
+                                          .BYTE 13,0
+  110 .END HELLO                          ;.END HELLO
+
+LADS.BAS
+  10 REM PRD LABS - LADS SOURCE TO MASM
+  11 REM COPYRIGHT (C) 2026 PRD LABS
+  12 REM LICENSE: GPL-3.0-OR-LATER
+  20 INPUT"LISTED FILE";A$:INPUT"MASM FILE";B$
+  30 OPEN 2,8,2,A$:OPEN 3,8,3,B$+",S,W"
+  40 R$=CHR$(13):Q$=CHR$(34)
+  50 S$="":N=1:C=0
+  60 Q=0:B=0:P=0
+  70 GET#2,X$:T=ST:IF X$=R$ THEN 300
+  80 IF N=0 THEN 130
+  90 IF N=2 THEN 280
+  100 IF X$=" " THEN IF P THEN N=0:P=0:GOTO 280
+  110 IF X$>="0" AND X$<="9" THEN P=1:GOTO 280
+  120 IF X$<>" " THEN N=2
+  125 GOTO 280
+  130 IF C THEN 270
+  140 IF X$<>Q$ THEN 170
+  150 IF RIGHT$(S$,1)="#" THEN X$="'":GOSUB 500:GOTO 280
+  160 Q=1-Q:GOTO 270
+  170 IF Q THEN 270
+  180 IF X$=";" THEN C=1:GOTO 270
+  190 IF X$=":" THEN GOSUB 400:S$="":Q=0:B=0:P=0:GOTO 280
+  200 IF X$=" " AND S$="" THEN 280
+  210 IF B=0 THEN B=-(RIGHT$(S$,5)=".BYTE"):GOTO 270
+  220 IF X$=" " THEN P=1:GOTO 280
+  230 IF P AND B=2 THEN S$=S$+","
+  240 B=2:P=0
+  270 S$=S$+X$
+  280 IF T=0 THEN 70
+  290 GOSUB 400:CLOSE 3:CLOSE 2:PRINT"DONE":END
+  300 GOSUB 400:IF T=0 THEN 50
+  310 GOTO 290
+  400 IF S$="" THEN RETURN
+  410 IF Q THEN S$=S$+Q$
+  420 IF LEFT$(S$,6)=".FILE " THEN S$=".FILE "+Q$+MID$(S$,7)+Q$:GOTO 450
+  430 IF LEFT$(S$,5)=".BYTE" THEN 450
+  440 IF LEFT$(S$,1)="." THEN S$=";"+S$
+  450 PRINT#3,S$;R$;:PRINT S$:RETURN
+  500 S$=S$+X$:GET#2,X$:T=ST:S$=S$+X$:RETURN

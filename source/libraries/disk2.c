@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: directory and relative files */
 #library "libdir.n" f
 #include "disk.h"

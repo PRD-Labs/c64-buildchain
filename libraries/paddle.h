@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* paddles. number 1 and 2 are in port 1, 3 and 4 in port 2 */
 #ifndef PADDLEH
 #define PADDLEH

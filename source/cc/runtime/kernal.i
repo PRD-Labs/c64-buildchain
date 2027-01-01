@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; the names of c64.i that programs use most
 color = $0286
 nminv = $0318

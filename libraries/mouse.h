@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* the 1351 mouse and those like it, in its normal (proportional) mode */
 #ifndef MOUSEH
 #define MOUSEH

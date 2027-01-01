@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: the 1520 plotter */
 #library "libplot.n" 2
 #include "plotter.h"

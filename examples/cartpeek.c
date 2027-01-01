@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* an example for cartio.h: look at the registers of a cartridge, and change
    them. all numbers are hexadecimal:
      de20       shows the 8 registers from $de20

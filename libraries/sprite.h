@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* the 8 sprites.
 
      if (spopen()) return 1;            the program is too long

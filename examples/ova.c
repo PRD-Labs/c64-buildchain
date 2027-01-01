@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 #overlay 0x9000 "main.i"
 #entry dowork
 #entry dotitle

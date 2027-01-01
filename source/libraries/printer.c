@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: commodore's matrix printers */
 #library "libprint.n" 1
 #include "printer.h"

@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: interrupts at lines of the screen */
 #library "libirq.n" ir
 #include "irq.h"

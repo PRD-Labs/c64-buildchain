@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; library: ram expansion unit and overlays
 ; overlay n is kept in bank n at 0
  .ifdef uovuse

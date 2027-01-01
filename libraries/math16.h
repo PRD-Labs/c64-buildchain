@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* math with 16 bits, for what the operators do not have */
 #ifndef MATH16H
 #define MATH16H

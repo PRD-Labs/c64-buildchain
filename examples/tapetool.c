@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* an example for the tape libraries, and the tool to go with them: programs from
    disk to tape and back. works with jiffydos, as nothing here uses the kernal's
    tape routines */

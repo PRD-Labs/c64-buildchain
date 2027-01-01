@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* an example for userraw.h: a light that runs along 7 leds at lines 0 to 6. a
    switch from line 7 to ground turns it around. any key ends it */
 #include "screen.h"

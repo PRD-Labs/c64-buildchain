@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: tape in the format of the kernal.
    all of it is made of three pulses, short, medium and long. a bit is two of
    them: 0 = short medium, 1 = medium short. a byte: long medium, 8 bits from the

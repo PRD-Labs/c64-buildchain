@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs link - makes a program of object files. cc starts it by itself.
    it reads all the files twice: first to find out what there is, who needs
    whom and where everything goes, then to write the program             */

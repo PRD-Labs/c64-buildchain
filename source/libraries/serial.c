@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: serial lines, what does not depend on the hardware */
 #library "libser.n" o
 #include "serial.h"

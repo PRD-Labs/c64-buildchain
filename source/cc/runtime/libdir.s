@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; made by cc from disk2.c
 zrelwait .byte 5
  .ifdef uthisdrive

@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; moving 32 and 64 bit values. wa = value,
 ; wb = right operand. c and v live through
 ; a store

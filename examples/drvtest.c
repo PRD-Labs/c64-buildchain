@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* tests a drive: files, directory, relative files. it writes the files
    cc-test1 and cc-test2, and removes them. needs 130 free blocks */
 #include "screen.h"

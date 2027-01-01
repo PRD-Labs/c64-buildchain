@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* characters of your own, tiles, and scrolling.
 
      if (chopen()) return 1;            the program is too long

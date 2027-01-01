@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* math with 32 bits, for what the operators do not have */
 #ifndef MATH32H
 #define MATH32H

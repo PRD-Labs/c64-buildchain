@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* a small terminal, as an example for the modem libraries. this is the one for
    the user port. termsl.c is the same for the swiftlink.
    f1 dials, f3 hangs up, f5 sets the speed, f7 ends it. everything else you

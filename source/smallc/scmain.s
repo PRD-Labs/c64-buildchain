@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; prd labs small c, in masm assembly. it
 ; writes assembly for masm, and is there to
 ; make the first cc: smallc cc.c, then masm.

@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* screen and keyboard */
 #ifndef SCREENH
 #define SCREENH

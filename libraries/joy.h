@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* joysticks. port is 1 or 2, as it says on the c64.
    keys alone never show up here, but a key held down together with joystick 2
    can look like joystick 1. and joystick 1 types: the kernal takes it for keys.

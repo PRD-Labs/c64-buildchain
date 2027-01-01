@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* programs on tape in the format of the kernal, for and from every c64. about 50
    bytes a second. turbo.h is the fast one.
 

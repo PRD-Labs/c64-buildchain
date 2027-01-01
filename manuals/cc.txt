@@ -1,4 +1,5 @@
 PRD LABS CC - C COMPILER FOR THE C64
+Copyright (C) 2026 PRD Labs. License: GPL-3.0-or-later
 
 MAKING A PROGRAM
     LOAD"CC",8

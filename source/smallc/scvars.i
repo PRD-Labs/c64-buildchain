@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; cc: variables. nothing here goes into the
 ; program file
 ; the large tables, under the roms

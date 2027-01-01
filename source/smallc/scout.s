@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; cc: output and messages
 ; ----------------------------------
 ; codes a c64 keyboard can type for { } | ~

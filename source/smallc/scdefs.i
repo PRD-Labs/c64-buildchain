@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; cc: numbers with names. k is for constant
 kcr = 13
 kmaxsym = 640

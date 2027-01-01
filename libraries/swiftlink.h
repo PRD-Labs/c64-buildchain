@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* a swiftlink cartridge, or one that works like it, as a turbo232.
    see serial.h */
 #ifndef SWIFTLINKH

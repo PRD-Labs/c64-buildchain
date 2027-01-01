@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* sprites, sound, a picture, interrupts, keys, time and random numbers together.
    move the ship with a and d, space shoots, q ends it */
 #include "screen.h"

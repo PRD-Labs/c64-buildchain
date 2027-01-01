@@ -1,4 +1,5 @@
 PRD LABS MASM - MACRO ASSEMBLER FOR THE C64
+Copyright (C) 2026 PRD Labs. License: GPL-3.0-or-later
 
 RUNNING (from the monitor, which must be in memory)
   L "MASM" 08

@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: the bare lines of the user port */
 #library "libraw.n" v
 #include "userraw.h"

@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; library: screen and keyboard
  .ifdef uputint
 nrneg .set 1

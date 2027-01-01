@@ -30,6 +30,7 @@ not needed.
 
 - [manuals/cc.txt](manuals/cc.txt): the language, the libraries, the limits
 - [manuals/masm.txt](manuals/masm.txt): the macro assembler
+- [manuals/lads.txt](manuals/lads.txt): how to bring LADS source to MASM
 - [manuals/bootstrap.txt](manuals/bootstrap.txt): the whole chain, step by step,
   from a bare C64
 
@@ -47,3 +48,19 @@ not needed.
 
 `cc.c` and `link.c` use nothing that Small C does not know, so there is always a
 way back to a working compiler. Please keep it that way.
+
+## License
+
+Copyright (C) 2026 PRD Labs.
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It comes without any warranty. See [LICENSE](LICENSE).
+
+The name **PRD Labs** is a trademark and is not covered by that license. Changed
+versions need a name of their own. See [TRADEMARK.md](TRADEMARK.md).
+
+Programs made with `cc` contain parts of its runtime and libraries, which are
+under the same license. If you pass such a program on, the GPL applies to it too.
+Programs made with MASM contain only what you wrote.

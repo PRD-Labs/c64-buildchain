@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; cc: macros
 ; a/x is a word, low byte in a
  .macro ldax ;variable

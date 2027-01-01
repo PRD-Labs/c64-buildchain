@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* modems with the hayes commands (at...), and those for wifi that act like one.
    include userport.h or swiftlink.h too, and call seropen first */
 #ifndef MODEMH

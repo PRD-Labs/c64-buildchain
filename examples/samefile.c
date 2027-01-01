@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* are two files the same? for checking that a program made anew is the one
    there was */
 #include "screen.h"

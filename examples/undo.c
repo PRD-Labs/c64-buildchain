@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* an example for shunt.h: an environment with 8 saved states. type anything.
    f1 keeps the state, f3 goes back one, f7 ends it. without an reu it uses the
    memory in spare, and has 2 states then */

@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* pictures of 320 * 200 dots, or 160 * 200 with more colors.
 
      if (bmopen(0)) return 1;           the program is too long

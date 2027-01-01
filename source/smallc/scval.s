@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; cc: values
 ; ----------------------------------
 ; the string in sbuf as data. returns its length

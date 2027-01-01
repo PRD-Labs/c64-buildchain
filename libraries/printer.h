@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* commodore's matrix printers on the serial bus.
 
      if (propen(4, MPS801)) { puts("no printer"); return 1; }

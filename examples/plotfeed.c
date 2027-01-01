@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* hp-gl to a 1520 plotter: from a file, or live from the serial line, as if this
    were a hewlett-packard plotter. this one is for the user port. plotfsl.c is
    the same for the swiftlink.

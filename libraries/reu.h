@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* ram expansion unit, and overlays */
 #ifndef REUH
 #define REUH

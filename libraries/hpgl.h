@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* hp-gl, the language of the hewlett-packard plotters, for the 1520. it takes
    one character after the other, from a file, a
    modem, or anywhere:

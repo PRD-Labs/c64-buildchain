@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; 16 bit math: a/x (left) op rt, answer in a/x.
 ; the compiler sets nr... for what it needs
  .ifdef nrmsc

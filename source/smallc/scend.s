@@ -1,3 +1,5 @@
+; Copyright (C) 2026 PRD Labs
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; cc: the end, and main
 ; ----------------------------------
 ; a function needs its variables saved if it can be entered again

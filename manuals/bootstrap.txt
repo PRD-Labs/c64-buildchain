@@ -1,4 +1,5 @@
 PRD LABS BUILD CHAIN: FROM A BARE C64 TO CC
+Copyright (C) 2026 PRD Labs. License: GPL-3.0-or-later
 
   1  a BASIC listing        makes  MON      the monitor
   2  hex, typed into MON    makes  ASM      assembler without labels
@@ -31,7 +32,7 @@ WHAT YOU NEED
   To see only that the chain works, use another name instead, as below.
 
 STEP 1  THE MONITOR
-  Type in monitor.bas, 125 lines, and SAVE it. RUN reads the numbers and
+  Type in monitor.bas, 127 lines, and SAVE it. RUN reads the numbers and
   checks each line: CHECK LINE 1450 means that line has a mistake.
     RUN
     NEW

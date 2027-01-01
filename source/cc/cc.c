@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc - a c compiler for the c64, written in its own dialect
    reads c, writes an object file, and starts link, which makes the
    program. files that end in .s are assembly, and become object

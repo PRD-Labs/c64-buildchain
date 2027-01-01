@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: tape in the format of turbo tape 64.
    a pulse is a bit: 208 cycles = 0, 320 = 1. the highest bit comes first. a
    block: many bytes 2, then 9 to 1, a byte that says what it is, and the data.

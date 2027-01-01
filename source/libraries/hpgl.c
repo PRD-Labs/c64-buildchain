@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 PRD Labs. SPDX-License-Identifier: GPL-3.0-or-later */
 /* prd labs cc library: hp-gl for the 1520.
    numbers are kept in 1/1000, as they can have a point */
 #library "libhpgl.n" 3
